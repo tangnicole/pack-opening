@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Pack Opening</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    max-width: 500px;
+    margin: 40px auto;
+    text-align: center;
+  }
+  h1 {
+    margin-bottom: 20px;
+  }
+  #packButton {
+    padding: 10px 20px;
+    font-size: 18px;
+    cursor: pointer;
+  }
+  #results {
+    margin-top: 30px;
+  }
+  .item {
+    background-color: #f0f0f0;
+    margin: 10px auto;
+    padding: 15px;
+    border-radius: 6px;
+    font-weight: bold;
+    max-width: 300px;
+  }
+</style>
+</head>
+<body>
+
+<h1>Open Your Pack!</h1>
+<button id="packButton">Open Pack</button>
+
+<div id="results"></div>
+
+<script>
+  const items = [
+    "Common Sword",
+    "Rare Shield",
+    "Epic Staff",
+    "Legendary Armor",
+    "Magic Potion",
+    "Silver Helmet",
+    "Golden Bow",
+    "Dragon Scale",
+    "Mystic Ring",
+    "Healing Herb"
+  ];
+
+  function getRandomItem() {
+    const index = Math.floor(Math.random() * items.length);
+    return items[index];
+  }
+
+  document.getElementById('packButton').addEventListener('click', () => {
+    const resultsDiv = document.getElementById('results');
+    resultsDiv.innerHTML = ''; // Clear previous results
+
+    // Each pack contains 5 random items
+    for (let i = 0; i < 5; i++) {
+      const item = getRandomItem();
+      const itemDiv = document.createElement('div');
+      itemDiv.className = 'item';
+      itemDiv.textContent = item;
+      resultsDiv.appendChild(itemDiv);
+    }
+  });
+</script>
+
+</body>
+</html>
